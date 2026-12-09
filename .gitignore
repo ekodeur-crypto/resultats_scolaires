@@ -1,0 +1,11 @@
+# Secrets et fichiers locaux : ne jamais versionner
+.env
+storage/installed.lock
+storage/logs/*
+storage/sessions/*
+!storage/logs/.gitkeep
+!storage/sessions/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+.idea/
+.vscode/

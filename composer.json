@@ -1,0 +1,9 @@
+{
+    "name": "local/resultats-scolaires",
+    "description": "Plateforme de gestion et de consultation des résultats scolaires",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "phpmailer/phpmailer": "^6.9"
+    }
+}

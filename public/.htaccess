@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Aucun fichier caché ni fichier sensible ne doit être servi
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(env|log|sql|md|lock|ini|bak)$">
+    Require all denied
+</FilesMatch>
