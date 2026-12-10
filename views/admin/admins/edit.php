@@ -33,6 +33,7 @@ $temp = flashed('temp_password');
             <?php else: ?>
                 <label class="check"><input type="checkbox" name="peut_publier" value="1" <?= (int) $target['peut_publier'] ? 'checked' : '' ?>> Publier les résultats</label>
                 <label class="check"><input type="checkbox" name="peut_deverrouiller" value="1" <?= (int) $target['peut_deverrouiller'] ? 'checked' : '' ?>> Déverrouiller les notes après publication</label>
+                <label class="check"><input type="checkbox" name="peut_gerer_classes" value="1" <?= (int) $target['peut_gerer_classes'] ? 'checked' : '' ?>> Gérer les classes</label>
                 <label class="check"><input type="checkbox" name="peut_gerer_annees" value="1" <?= (int) $target['peut_gerer_annees'] ? 'checked' : '' ?>> Gérer les années scolaires</label>
             <?php endif; ?>
         </fieldset>

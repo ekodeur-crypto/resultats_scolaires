@@ -12,6 +12,7 @@
  */
 
 use App\Controllers\AdminController;
+use App\Controllers\ClasseController;
 use App\Controllers\AnneeScolaireController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
@@ -59,4 +60,17 @@ return [
     ['POST', 'admins/update',         [AdminController::class, 'update'],        ['auth', 'perm:gerer_admins']],
     ['POST', 'admins/toggle',         [AdminController::class, 'toggle'],        ['auth', 'perm:gerer_admins']],
     ['POST', 'admins/reset-password', [AdminController::class, 'resetPassword'], ['auth', 'perm:gerer_admins']],
+
+        // --- Classes (sprint 3.2.1) ----------------------------------------------------------
+    // Consultation : tout administrateur connecté. Gestion : droit 'gerer_classes'.
+    ['GET',  'classes',            [ClasseController::class, 'index'],      ['auth']],
+    ['GET',  'classes/show',       [ClasseController::class, 'show'],       ['auth']],
+    ['GET',  'classes/create',     [ClasseController::class, 'create'],     ['auth', 'perm:gerer_classes']],
+    ['POST', 'classes/store',      [ClasseController::class, 'store'],      ['auth', 'perm:gerer_classes']],
+    ['GET',  'classes/edit',       [ClasseController::class, 'edit'],       ['auth', 'perm:gerer_classes']],
+    ['POST', 'classes/update',     [ClasseController::class, 'update'],     ['auth', 'perm:gerer_classes']],
+    ['POST', 'classes/deactivate', [ClasseController::class, 'deactivate'], ['auth', 'perm:gerer_classes']],
+    ['POST', 'classes/reactivate', [ClasseController::class, 'reactivate'], ['auth', 'perm:gerer_classes']],
+
+    
 ];

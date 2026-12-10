@@ -22,7 +22,7 @@ $soon = static fn (string $label, string $icon) =>
         <div class="nav-title">Gestion scolaire</div>
         <?= $link('annees', 'annees', 'Années scolaires', '▣') ?>
         <?= $soon('Élèves', '☺') ?>
-        <?= $soon('Classes', '▤') ?>
+        <?= $link('classes', 'classes', 'Classes', '▤') ?>
         <?= $soon('Matières', '✎') ?>
         <?= $soon('Examens', '✓') ?>
         <?= $soon('Notes', '№') ?>

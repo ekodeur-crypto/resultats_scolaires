@@ -115,4 +115,11 @@ final class Admin
     {
         return (int) Database::run('SELECT COUNT(*) FROM admins WHERE actif = 1')->fetchColumn();
     }
+
+    
+    /** Accorde ou retire le droit « gérer les classes » (sprint 3.2.1). */
+    public static function setCanManageClasses(int $id, bool $value): void
+    {
+        Database::run('UPDATE admins SET peut_gerer_classes = ? WHERE id = ?', [(int) $value, $id]);
+    }
 }

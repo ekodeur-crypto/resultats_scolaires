@@ -108,6 +108,15 @@ final class AdminController
             }
         }
 
+                // Droit « gérer les classes » (sprint 3.2.1) : seulement pour un administrateur ordinaire
+        if (!Permissions::isPrincipal($target)) {
+            $canClasses = isset($_POST['peut_gerer_classes']);
+            if ($canClasses !== ((int) $target['peut_gerer_classes'] === 1)) {
+                Admin::setCanManageClasses($id, $canClasses);
+                AuditLog::log($me, 'permissions_modifiees', 'admin', $id, ['peut_gerer_classes' => $canClasses ? 1 : 0]);
+            }
+        }
+        
         Session::flash('success', 'Modifications enregistrées.');
         redirect('admins/edit', ['id' => $id]);
     }
