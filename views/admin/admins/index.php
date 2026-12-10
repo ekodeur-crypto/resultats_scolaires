@@ -19,7 +19,8 @@
                         <?php else: ?>
                             <?php if ((int) $a['peut_publier']): ?><span class="badge badge-ok">Publier</span><?php endif; ?>
                             <?php if ((int) $a['peut_deverrouiller']): ?><span class="badge badge-ok">Déverrouiller</span><?php endif; ?>
-                            <?php if (!(int) $a['peut_publier'] && !(int) $a['peut_deverrouiller']): ?><span class="muted small">Aucun droit spécial</span><?php endif; ?>
+                            <?php if ((int) $a['peut_gerer_annees']): ?><span class="badge badge-ok">Années scolaires</span><?php endif; ?>
+                            <?php if (!(int) $a['peut_publier'] && !(int) $a['peut_deverrouiller'] && !(int) $a['peut_gerer_annees']): ?><span class="muted small">Aucun droit spécial</span><?php endif; ?>
                         <?php endif; ?>
                     </td>
                     <td><span class="badge <?= (int) $a['actif'] ? 'badge-ok' : 'badge-danger' ?>"><?= (int) $a['actif'] ? 'Actif' : 'Désactivé' ?></span></td>

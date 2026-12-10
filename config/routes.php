@@ -12,6 +12,7 @@
  */
 
 use App\Controllers\AdminController;
+use App\Controllers\AnneeScolaireController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\PasswordController;
@@ -33,6 +34,22 @@ return [
 
     // --- Tableau de bord --------------------------------------------------------
     ['GET', 'dashboard', [DashboardController::class, 'index'], ['auth']],
+
+    // --- Années scolaires (sprint 3.1) ---------------------------------------------------
+    // Consultation : tout administrateur connecté. Gestion : droit 'gerer_annees'.
+    // La réouverture d'une année clôturée est réservée au proviseur ('rouvrir_annees').
+    ['GET',  'annees',          [AnneeScolaireController::class, 'index'],          ['auth']],
+    ['GET',  'annees/show',     [AnneeScolaireController::class, 'show'],           ['auth']],
+    ['GET',  'annees/create',   [AnneeScolaireController::class, 'create'],         ['auth', 'perm:gerer_annees']],
+    ['POST', 'annees/store',    [AnneeScolaireController::class, 'store'],          ['auth', 'perm:gerer_annees']],
+    ['GET',  'annees/edit',     [AnneeScolaireController::class, 'edit'],           ['auth', 'perm:gerer_annees']],
+    ['POST', 'annees/update',   [AnneeScolaireController::class, 'update'],         ['auth', 'perm:gerer_annees']],
+    ['GET',  'annees/activate', [AnneeScolaireController::class, 'confirmActivate'], ['auth', 'perm:gerer_annees']],
+    ['POST', 'annees/activate', [AnneeScolaireController::class, 'activate'],       ['auth', 'perm:gerer_annees']],
+    ['GET',  'annees/close',    [AnneeScolaireController::class, 'confirmClose'],   ['auth', 'perm:gerer_annees']],
+    ['POST', 'annees/close',    [AnneeScolaireController::class, 'close'],          ['auth', 'perm:gerer_annees']],
+    ['GET',  'annees/reopen',   [AnneeScolaireController::class, 'confirmReopen'],  ['auth', 'perm:rouvrir_annees']],
+    ['POST', 'annees/reopen',   [AnneeScolaireController::class, 'reopen'],         ['auth', 'perm:rouvrir_annees']],
 
     // --- Gestion des administrateurs : réservée au proviseur ----------------------
     ['GET',  'admins',                [AdminController::class, 'index'],         ['auth', 'perm:gerer_admins']],

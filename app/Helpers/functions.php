@@ -49,7 +49,7 @@ function url(string $route = 'dashboard', array $params = []): string
     return Http::basePath() . '/' . Http::routePath($route, $params);
 }
 
-function redirect(string $route, array $params = []): never
+function redirect(string $route, array $params = []): void
 {
     Http::redirect(url($route, $params));
 }

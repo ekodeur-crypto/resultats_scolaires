@@ -53,7 +53,7 @@ final class InstallController
         View::render('auth/install', ['title' => 'Installation', 'tokenRequired' => config('app.install_token') !== ''], 'layouts/auth');
     }
 
-    private function create(string $scriptFile): never
+    private function create(string $scriptFile): void
     {
         if (!Csrf::verify($_POST['_csrf'] ?? null)) {
             Http::abort(419);
@@ -110,14 +110,14 @@ final class InstallController
             : "Le compte principal a été créé. Supprimez à la main le fichier public/install.php et mettez INSTALL_ENABLED=false dans .env.");
     }
 
-    private function show(string $state, string $title, string $message): never
+    private function show(string $state, string $title, string $message): void
     {
         View::render('auth/install_message', ['title' => $title, 'state' => $state, 'message' => $message], 'layouts/auth');
         exit;
     }
 
     /** Retour vers la page d'installation (messages d'erreur affichés au chargement suivant). */
-    private function back(): never
+    private function back(): void
     {
         Http::redirect(Http::basePath() . '/install.php');
     }

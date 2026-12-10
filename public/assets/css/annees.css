@@ -1,0 +1,33 @@
+/* Styles propres au module "Années scolaires" (complètent app.css, sans le modifier). */
+
+input[type="date"], textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #cfd4de; border-radius: 8px;
+    background: #fff; font: inherit; color: var(--text);
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type="date"]:focus, textarea:focus { border-color: var(--primary); outline: 3px solid color-mix(in srgb, var(--primary) 25%, white); }
+
+.badge-warning { background: var(--warning-soft); color: #5c3b00; }
+.badge-info    { background: var(--info-soft); color: #173f73; }
+
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.is-current-row { background: var(--primary-soft); }
+
+.dl { display: grid; grid-template-columns: 190px 1fr; gap: 8px 16px; margin: 0; }
+.dl dt { color: var(--muted); font-weight: 600; font-size: 14px; }
+.dl dd { margin: 0; }
+
+.swap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0 18px; }
+.swap-box { flex: 1; min-width: 180px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #fafbfc; }
+.swap-box.is-new { border-color: var(--primary); background: var(--primary-soft); }
+.swap-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.swap-value { font-size: 20px; font-weight: 700; }
+.swap-arrow { font-size: 24px; color: var(--muted); }
+
+.checklist { margin: 8px 0 16px 18px; padding: 0; }
+.history { list-style: none; margin: 0; padding: 0; }
+.history li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.history li:last-child { border-bottom: 0; }
+.history .when { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 700px) { .dl { grid-template-columns: 1fr; gap: 2px 0; } .dl dt { margin-top: 8px; } }

@@ -1,5 +1,5 @@
 <?php
-/** Barre latérale. Les entrées "à venir" sont les modules de l'étape 3 (non cliquables). */
+/** Barre latérale. Les entrées "Bientôt" sont les modules des prochains sprints (non cliquables). */
 $link = static fn (string $key, string $route, string $label, string $icon) =>
     '<a class="nav-link' . ($active === $key ? ' is-active' : '') . '" href="' . e(url($route)) . '"' . ($active === $key ? ' aria-current="page"' : '') . '>'
     . '<span class="nav-icon" aria-hidden="true">' . $icon . '</span>' . e($label) . '</a>';
@@ -11,7 +11,7 @@ $soon = static fn (string $label, string $icon) =>
         <?php if ($brand['logo']): ?>
             <img class="brand-logo" src="<?= e(\App\Helpers\Http::basePath() . '/uploads/' . $brand['logo']) ?>" alt="">
         <?php else: ?>
-            <span class="brand-mark" aria-hidden="true">R</span>
+            <span class="brand-mark" aria-hidden="true"><?= e($brand['mark']) ?></span>
         <?php endif; ?>
         <span class="brand-name"><?= e($brand['name']) ?></span>
     </div>
@@ -20,6 +20,7 @@ $soon = static fn (string $label, string $icon) =>
         <?= $link('dashboard', 'dashboard', 'Tableau de bord', '▦') ?>
 
         <div class="nav-title">Gestion scolaire</div>
+        <?= $link('annees', 'annees', 'Années scolaires', '▣') ?>
         <?= $soon('Élèves', '☺') ?>
         <?= $soon('Classes', '▤') ?>
         <?= $soon('Matières', '✎') ?>

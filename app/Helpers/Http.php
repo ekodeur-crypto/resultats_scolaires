@@ -60,14 +60,14 @@ final class Http
         return $scheme . '://' . $host . self::basePath() . '/' . self::routePath($route, $params);
     }
 
-    public static function redirect(string $location): never
+    public static function redirect(string $location): void
     {
         header('Location: ' . $location, true, 302);
         exit;
     }
 
     /** Arrête la requête avec une page d'erreur générique (403, 404, 405, 419...). */
-    public static function abort(int $code): never
+    public static function abort(int $code): void
     {
         self::renderError($code);
         exit;

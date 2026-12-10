@@ -19,7 +19,7 @@ $brand = Parametre::branding();
                 <?php if ($brand['logo']): ?>
                     <img class="brand-logo" src="<?= e(\App\Helpers\Http::basePath() . '/uploads/' . $brand['logo']) ?>" alt="">
                 <?php else: ?>
-                    <span class="brand-mark" aria-hidden="true">R</span>
+                    <span class="brand-mark" aria-hidden="true"><?= e($brand['mark']) ?></span>
                 <?php endif; ?>
                 <span class="brand-name"><?= e($brand['name']) ?></span>
             </div>

@@ -8,8 +8,8 @@ namespace App\Services;
  *
  *  - Le proviseur (role = 'principal') possède TOUS les droits connus.
  *  - Un administrateur ordinaire n'a que les droits cochés dans la base
- *    (colonnes peut_publier, peut_deverrouiller).
- *  - 'gerer_admins' (créer/modifier les comptes) est réservé au proviseur.
+ *    (colonnes peut_publier, peut_deverrouiller, peut_gerer_annees).
+ *  - 'gerer_admins' et 'rouvrir_annees' sont réservés au proviseur.
  *  - Un droit inconnu est toujours refusé.
  *
  * Les données de l'administrateur sont relues dans la base à CHAQUE requête
@@ -17,29 +17,35 @@ namespace App\Services;
  */
 final class Permissions
 {
-    public const PUBLIER       = 'publier';
-    public const DEVERROUILLER = 'deverrouiller';
-    public const GERER_ADMINS  = 'gerer_admins';
+    public const PUBLIER        = 'publier';
+    public const DEVERROUILLER  = 'deverrouiller';
+    public const GERER_ANNEES   = 'gerer_annees';     // ajouter, modifier, activer, clôturer une année
+    public const GERER_ADMINS   = 'gerer_admins';     // proviseur uniquement
+    public const ROUVRIR_ANNEES = 'rouvrir_annees';   // proviseur uniquement
 
     /** Droit => colonne de la table admins */
     private const COLUMNS = [
         self::PUBLIER       => 'peut_publier',
         self::DEVERROUILLER => 'peut_deverrouiller',
+        self::GERER_ANNEES  => 'peut_gerer_annees',
     ];
+
+    /** Droits que seul le proviseur possède. */
+    private const PRINCIPAL_ONLY = [self::GERER_ADMINS, self::ROUVRIR_ANNEES];
 
     public static function can(?array $admin, string $permission): bool
     {
         if ($admin === null || (int) ($admin['actif'] ?? 0) !== 1) {
             return false;
         }
-        $known = $permission === self::GERER_ADMINS || isset(self::COLUMNS[$permission]);
-        if (!$known) {
-            return false;
+        $principalOnly = in_array($permission, self::PRINCIPAL_ONLY, true);
+        if (!$principalOnly && !isset(self::COLUMNS[$permission])) {
+            return false;   // droit inconnu : refusé
         }
         if (($admin['role'] ?? '') === 'principal') {
             return true;
         }
-        if ($permission === self::GERER_ADMINS) {
+        if ($principalOnly) {
             return false;
         }
         return (int) ($admin[self::COLUMNS[$permission]] ?? 0) === 1;

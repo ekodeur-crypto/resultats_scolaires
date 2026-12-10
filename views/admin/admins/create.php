@@ -10,6 +10,7 @@
             <legend>Droits particuliers</legend>
             <label class="check"><input type="checkbox" name="peut_publier" value="1" <?= !empty($old['peut_publier']) ? 'checked' : '' ?>> Publier les résultats</label>
             <label class="check"><input type="checkbox" name="peut_deverrouiller" value="1" <?= !empty($old['peut_deverrouiller']) ? 'checked' : '' ?>> Déverrouiller les notes après publication</label>
+            <label class="check"><input type="checkbox" name="peut_gerer_annees" value="1" <?= !empty($old['peut_gerer_annees']) ? 'checked' : '' ?>> Gérer les années scolaires</label>
         </fieldset>
         <div class="actions">
             <button type="submit" class="btn btn-primary">Créer le compte</button>

@@ -9,7 +9,7 @@ use App\Services\Database;
 final class Admin
 {
     /** Colonnes publiques : le hachage du mot de passe n'en fait JAMAIS partie. */
-    private const PUBLIC_COLUMNS = 'id, nom, prenoms, email, role, peut_publier, peut_deverrouiller, actif, doit_changer_mdp, cree_par, derniere_connexion, created_at';
+    private const PUBLIC_COLUMNS = 'id, nom, prenoms, email, role, peut_publier, peut_deverrouiller, peut_gerer_annees, actif, doit_changer_mdp, cree_par, derniere_connexion, created_at';
 
     public static function normalizeEmail(string $email): string
     {
@@ -62,9 +62,13 @@ final class Admin
     public static function create(array $d): int
     {
         Database::run(
-            "INSERT INTO admins (nom, prenoms, email, mot_de_passe_hash, role, peut_publier, peut_deverrouiller, actif, doit_changer_mdp, cree_par)
-             VALUES (?, ?, ?, ?, 'administrateur', ?, ?, 1, 1, ?)",
-            [$d['nom'], $d['prenoms'], $d['email'], $d['mot_de_passe_hash'], (int) $d['peut_publier'], (int) $d['peut_deverrouiller'], $d['cree_par']]
+            "INSERT INTO admins (nom, prenoms, email, mot_de_passe_hash, role, peut_publier, peut_deverrouiller, peut_gerer_annees, actif, doit_changer_mdp, cree_par)
+            VALUES (?, ?, ?, ?, 'administrateur', ?, ?, ?, 1, 1, ?)",
+            [
+                $d['nom'], $d['prenoms'], $d['email'], $d['mot_de_passe_hash'],
+                (int) $d['peut_publier'], (int) $d['peut_deverrouiller'], (int) $d['peut_gerer_annees'],
+                $d['cree_par'],
+            ]
         );
         return Database::lastInsertId();
     }
@@ -73,7 +77,7 @@ final class Admin
     {
         Database::run(
             "INSERT INTO admins (nom, prenoms, email, mot_de_passe_hash, role, peut_publier, peut_deverrouiller, actif, doit_changer_mdp)
-             VALUES (?, ?, ?, ?, 'principal', 1, 1, 1, 0)",
+            VALUES (?, ?, ?, ?, 'principal', 1, 1, 1, 0)",
             [$nom, $prenoms, $email, $hash]
         );
         return Database::lastInsertId();
@@ -84,9 +88,12 @@ final class Admin
         Database::run('UPDATE admins SET nom = ?, prenoms = ?, email = ? WHERE id = ?', [$nom, $prenoms, $email, $id]);
     }
 
-    public static function updatePermissions(int $id, bool $publier, bool $deverrouiller): void
+    public static function updatePermissions(int $id, bool $publier, bool $deverrouiller, bool $gererAnnees): void
     {
-        Database::run('UPDATE admins SET peut_publier = ?, peut_deverrouiller = ? WHERE id = ?', [(int) $publier, (int) $deverrouiller, $id]);
+        Database::run(
+            'UPDATE admins SET peut_publier = ?, peut_deverrouiller = ?, peut_gerer_annees = ? WHERE id = ?',
+            [(int) $publier, (int) $deverrouiller, (int) $gererAnnees, $id]
+        );
     }
 
     public static function setActive(int $id, bool $active): void
