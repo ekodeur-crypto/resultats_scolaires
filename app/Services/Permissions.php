@@ -8,7 +8,7 @@ namespace App\Services;
  *
  *  - Le proviseur (role = 'principal') possède TOUS les droits connus.
  *  - Un administrateur ordinaire n'a que les droits cochés dans la base
- *    (colonnes peut_publier, peut_deverrouiller, peut_gerer_annees).
+ *    (colonnes peut_publier, peut_deverrouiller, peut_gerer_annees, peut_gerer_classes).
  *  - 'gerer_admins' et 'rouvrir_annees' sont réservés au proviseur.
  *  - Un droit inconnu est toujours refusé.
  *
@@ -20,6 +20,7 @@ final class Permissions
     public const PUBLIER        = 'publier';
     public const DEVERROUILLER  = 'deverrouiller';
     public const GERER_ANNEES   = 'gerer_annees';     // ajouter, modifier, activer, clôturer une année
+    public const GERER_CLASSES  = 'gerer_classes';    // ajouter, modifier, désactiver, réactiver une classe
     public const GERER_ADMINS   = 'gerer_admins';     // proviseur uniquement
     public const ROUVRIR_ANNEES = 'rouvrir_annees';   // proviseur uniquement
 
@@ -28,6 +29,7 @@ final class Permissions
         self::PUBLIER       => 'peut_publier',
         self::DEVERROUILLER => 'peut_deverrouiller',
         self::GERER_ANNEES  => 'peut_gerer_annees',
+        self::GERER_CLASSES => 'peut_gerer_classes',
     ];
 
     /** Droits que seul le proviseur possède. */

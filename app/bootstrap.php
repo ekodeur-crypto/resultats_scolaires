@@ -6,7 +6,7 @@ declare(strict_types=1);
  *  1. constantes et chargement automatique des classes ;
  *  2. lecture du .env ;
  *  3. gestion des erreurs (journal, jamais de détails techniques à l'écran sauf APP_DEBUG) ;
- *  4. en-têtes de sécurité et session.
+ *  4. en-têtes de sécurité et session (pas en ligne de commande).
  */
 
 /*if (PHP_VERSION_ID < 80100) {
@@ -17,14 +17,20 @@ declare(strict_types=1);
 define('BASE_DIR', dirname(__DIR__));
 
 // Chargement automatique : App\Services\Auth  ->  app/Services/Auth.php
-spl_autoload_register(static function (string $class): void {
-    if (str_starts_with($class, 'App\\')) {
-        $file = __DIR__ . '/' . str_replace('\\', '/', substr($class, 4)) . '.php';
-        if (is_file($file)) {
-            require $file;
+// Avec Composer (composer install) : vendor/autoload.php. Sans Composer (XAMPP), le
+// chargeur ci-dessous fait la même chose ; PHPMailer est alors chargé par MailService.
+if (is_file(BASE_DIR . '/vendor/autoload.php')) {
+    require BASE_DIR . '/vendor/autoload.php';
+} else {
+    spl_autoload_register(static function (string $class): void {
+        if (str_starts_with($class, 'App\\')) {
+            $file = __DIR__ . '/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+            if (is_file($file)) {
+                require $file;
+            }
         }
-    }
-});
+    });
+}
 
 require __DIR__ . '/Helpers/functions.php';
 
@@ -45,6 +51,10 @@ ini_set('log_errors', '1');
 ini_set('error_log', BASE_DIR . '/storage/logs/php-errors.log');
 
 set_exception_handler(static function (Throwable $e): void {
+    if (PHP_SAPI === 'cli') {   // scripts en ligne de commande (database/migrate.php)
+        fwrite(STDERR, get_class($e) . ' : ' . $e->getMessage() . PHP_EOL);
+        exit(1);
+    }
     Logger::error(get_class($e) . ' : ' . $e->getMessage(), ['fichier' => basename($e->getFile()), 'ligne' => $e->getLine()]);
     $code = $e instanceof DatabaseConnectionException ? 503 : 500;
     // Détail affiché seulement pour une erreur de configuration (sans secret) ou en mode debug.
@@ -57,8 +67,10 @@ if (!is_file(BASE_DIR . '/.env')) {
     throw new ConfigurationException("Fichier .env introuvable : copiez .env.example en .env (voir README).");
 }
 if (strlen((string) config('app.key')) < 32) {
-    throw new ConfigurationException("APP_KEY manquant ou trop court dans .env (32 caractères minimum, voir README étape 4).");
+    throw new ConfigurationException("APP_KEY manquant ou trop court dans .env (32 caractères minimum, voir README étape 3).");
 }
 
-Http::securityHeaders();
-Session::start();
+if (PHP_SAPI !== 'cli') {
+    Http::securityHeaders();
+    Session::start();
+}

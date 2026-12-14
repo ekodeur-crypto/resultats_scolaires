@@ -1,8 +1,7 @@
 -- ============================================================================
--- MIGRATION ÉTAPE 2 (à exécuter APRÈS 01_schema_v3.sql)
+-- MIGRATION ÉTAPE 2 (appliquée automatiquement par database/migrate.php)
 -- Deux modifications du schéma V3, nécessaires au backend d'authentification.
 -- ============================================================================
-USE resultats_scolaires;
 
 -- 1. `tentatives_auth` sert aussi à limiter les tentatives des ADMINISTRATEURS :
 --    on ajoute trois types d'événements à la liste existante (aucune donnée perdue).

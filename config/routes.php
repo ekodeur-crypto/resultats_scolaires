@@ -61,7 +61,7 @@ return [
     ['POST', 'admins/toggle',         [AdminController::class, 'toggle'],        ['auth', 'perm:gerer_admins']],
     ['POST', 'admins/reset-password', [AdminController::class, 'resetPassword'], ['auth', 'perm:gerer_admins']],
 
-        // --- Classes (sprint 3.2.1) ----------------------------------------------------------
+    // --- Classes (sprint 3.2.1) ----------------------------------------------------------
     // Consultation : tout administrateur connecté. Gestion : droit 'gerer_classes'.
     ['GET',  'classes',            [ClasseController::class, 'index'],      ['auth']],
     ['GET',  'classes/show',       [ClasseController::class, 'show'],       ['auth']],
@@ -71,6 +71,4 @@ return [
     ['POST', 'classes/update',     [ClasseController::class, 'update'],     ['auth', 'perm:gerer_classes']],
     ['POST', 'classes/deactivate', [ClasseController::class, 'deactivate'], ['auth', 'perm:gerer_classes']],
     ['POST', 'classes/reactivate', [ClasseController::class, 'reactivate'], ['auth', 'perm:gerer_classes']],
-
-    
 ];

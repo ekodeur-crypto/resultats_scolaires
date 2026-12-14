@@ -50,12 +50,12 @@ final class AdminController
             'nom' => $data['nom'], 'prenoms' => $data['prenoms'], 'email' => $data['email'],
             'mot_de_passe_hash' => Auth::hashPassword($temp),
             'peut_publier' => $data['peut_publier'], 'peut_deverrouiller' => $data['peut_deverrouiller'],
-            'peut_gerer_annees' => $data['peut_gerer_annees'],
+            'peut_gerer_annees' => $data['peut_gerer_annees'], 'peut_gerer_classes' => $data['peut_gerer_classes'],
             'cree_par' => $me,
         ]);
         AuditLog::log($me, 'admin_cree', 'admin', $id, [
             'email' => $data['email'], 'peut_publier' => $data['peut_publier'], 'peut_deverrouiller' => $data['peut_deverrouiller'],
-            'peut_gerer_annees' => $data['peut_gerer_annees'],
+            'peut_gerer_annees' => $data['peut_gerer_annees'], 'peut_gerer_classes' => $data['peut_gerer_classes'],
         ]);
 
         // Le mot de passe temporaire n'est affiché qu'UNE fois (message flash), jamais stocké en clair.
@@ -96,27 +96,26 @@ final class AdminController
                 'peut_publier' => (int) $target['peut_publier'],
                 'peut_deverrouiller' => (int) $target['peut_deverrouiller'],
                 'peut_gerer_annees' => (int) $target['peut_gerer_annees'],
+                'peut_gerer_classes' => (int) $target['peut_gerer_classes'],
             ];
             $after = [
                 'peut_publier' => $data['peut_publier'],
                 'peut_deverrouiller' => $data['peut_deverrouiller'],
                 'peut_gerer_annees' => $data['peut_gerer_annees'],
+                'peut_gerer_classes' => $data['peut_gerer_classes'],
             ];
             if ($before !== $after) {
-                Admin::updatePermissions($id, (bool) $after['peut_publier'], (bool) $after['peut_deverrouiller'], (bool) $after['peut_gerer_annees']);
+                Admin::updatePermissions(
+                    $id,
+                    (bool) $after['peut_publier'],
+                    (bool) $after['peut_deverrouiller'],
+                    (bool) $after['peut_gerer_annees'],
+                    (bool) $after['peut_gerer_classes']
+                );
                 AuditLog::log($me, 'permissions_modifiees', 'admin', $id, ['avant' => $before, 'apres' => $after]);
             }
         }
 
-                // Droit « gérer les classes » (sprint 3.2.1) : seulement pour un administrateur ordinaire
-        if (!Permissions::isPrincipal($target)) {
-            $canClasses = isset($_POST['peut_gerer_classes']);
-            if ($canClasses !== ((int) $target['peut_gerer_classes'] === 1)) {
-                Admin::setCanManageClasses($id, $canClasses);
-                AuditLog::log($me, 'permissions_modifiees', 'admin', $id, ['peut_gerer_classes' => $canClasses ? 1 : 0]);
-            }
-        }
-        
         Session::flash('success', 'Modifications enregistrées.');
         redirect('admins/edit', ['id' => $id]);
     }
@@ -186,6 +185,7 @@ final class AdminController
             'peut_publier'       => isset($_POST['peut_publier']) ? 1 : 0,
             'peut_deverrouiller' => isset($_POST['peut_deverrouiller']) ? 1 : 0,
             'peut_gerer_annees'  => isset($_POST['peut_gerer_annees']) ? 1 : 0,
+            'peut_gerer_classes' => isset($_POST['peut_gerer_classes']) ? 1 : 0,
         ];
     }
 

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- REQUÊTES DE CONTRÔLE ET PROCÉDURE DE PUBLICATION — Étape 1 (version 3)
--- À utiliser avec 01_schema_v3.sql.
+-- À utiliser avec le schéma de database/migrations/ (001_schema_v3.sql et suivantes).
 -- Dans le code PHP, remplacer @classement par un paramètre PDO (:classement) et
 -- @admin par l'identifiant de l'administrateur connecté (:admin).
 -- Aucune fonction d'arrondi : la moyenne est tronquée par la colonne générée.

@@ -6,9 +6,7 @@
 -- Aucune fonction d'arrondi n'est utilisée : la moyenne officielle est TRONQUÉE.
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS resultats_scolaires
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE resultats_scolaires;
+-- La base elle-même (nom = DB_NAME du .env) est créée par database/migrate.php.
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;   -- même collation que la base : évite les conflits dans les vues (UNION)
 
 -- ----------------------------------------------------------------------------

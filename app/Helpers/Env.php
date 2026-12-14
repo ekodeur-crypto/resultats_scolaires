@@ -31,6 +31,10 @@ final class Env
                 && (($value[0] === '"' && substr($value, -1) === '"') || ($value[0] === "'" && substr($value, -1) === "'"));
             if ($quoted) {
                 $value = substr($value, 1, -1);
+            } elseif (str_starts_with($value, '#')) {
+                // "CLE=        # commentaire" : valeur VIDE (sinon le commentaire devenait la valeur,
+                // et un APP_KEY oublié passait le contrôle de longueur avec un texte public).
+                $value = '';
             } else {
                 // commentaire en fin de ligne : "valeur   # commentaire"
                 $pos = strpos($value, ' #');
@@ -45,6 +49,12 @@ final class Env
     public static function get(string $key, ?string $default = null): ?string
     {
         return array_key_exists($key, self::$vars) ? self::$vars[$key] : $default;
+    }
+
+    /** Remplace une valeur (utilisé par les tests pour viser la base de test). */
+    public static function set(string $key, string $value): void
+    {
+        self::$vars[$key] = $value;
     }
 
     public static function bool(string $key, bool $default = false): bool

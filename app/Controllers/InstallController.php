@@ -40,7 +40,7 @@ final class InstallController
             $ready = false;
         }
         if (!$ready) {
-            $this->show('closed', 'Base non prête', "Importez d'abord database/01_schema_v3.sql puis database/02_migration_etape2.sql (voir README, étape 3).");
+            $this->show('closed', 'Base non prête', "Créez d'abord les tables : php database/migrate.php (voir README, étape 4).");
         }
         if (Admin::principalExists()) {
             file_put_contents(BASE_DIR . self::LOCK, date('c'));

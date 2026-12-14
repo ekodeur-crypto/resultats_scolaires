@@ -9,7 +9,7 @@ use App\Services\Database;
 final class Admin
 {
     /** Colonnes publiques : le hachage du mot de passe n'en fait JAMAIS partie. */
-    private const PUBLIC_COLUMNS = 'id, nom, prenoms, email, role, peut_publier, peut_deverrouiller, peut_gerer_annees, actif, doit_changer_mdp, cree_par, derniere_connexion, created_at';
+    private const PUBLIC_COLUMNS = 'id, nom, prenoms, email, role, peut_publier, peut_deverrouiller, peut_gerer_annees, peut_gerer_classes, actif, doit_changer_mdp, cree_par, derniere_connexion, created_at';
 
     public static function normalizeEmail(string $email): string
     {
@@ -62,11 +62,11 @@ final class Admin
     public static function create(array $d): int
     {
         Database::run(
-            "INSERT INTO admins (nom, prenoms, email, mot_de_passe_hash, role, peut_publier, peut_deverrouiller, peut_gerer_annees, actif, doit_changer_mdp, cree_par)
-            VALUES (?, ?, ?, ?, 'administrateur', ?, ?, ?, 1, 1, ?)",
+            "INSERT INTO admins (nom, prenoms, email, mot_de_passe_hash, role, peut_publier, peut_deverrouiller, peut_gerer_annees, peut_gerer_classes, actif, doit_changer_mdp, cree_par)
+            VALUES (?, ?, ?, ?, 'administrateur', ?, ?, ?, ?, 1, 1, ?)",
             [
                 $d['nom'], $d['prenoms'], $d['email'], $d['mot_de_passe_hash'],
-                (int) $d['peut_publier'], (int) $d['peut_deverrouiller'], (int) $d['peut_gerer_annees'],
+                (int) $d['peut_publier'], (int) $d['peut_deverrouiller'], (int) $d['peut_gerer_annees'], (int) $d['peut_gerer_classes'],
                 $d['cree_par'],
             ]
         );
@@ -88,11 +88,11 @@ final class Admin
         Database::run('UPDATE admins SET nom = ?, prenoms = ?, email = ? WHERE id = ?', [$nom, $prenoms, $email, $id]);
     }
 
-    public static function updatePermissions(int $id, bool $publier, bool $deverrouiller, bool $gererAnnees): void
+    public static function updatePermissions(int $id, bool $publier, bool $deverrouiller, bool $gererAnnees, bool $gererClasses): void
     {
         Database::run(
-            'UPDATE admins SET peut_publier = ?, peut_deverrouiller = ?, peut_gerer_annees = ? WHERE id = ?',
-            [(int) $publier, (int) $deverrouiller, (int) $gererAnnees, $id]
+            'UPDATE admins SET peut_publier = ?, peut_deverrouiller = ?, peut_gerer_annees = ?, peut_gerer_classes = ? WHERE id = ?',
+            [(int) $publier, (int) $deverrouiller, (int) $gererAnnees, (int) $gererClasses, $id]
         );
     }
 
@@ -116,10 +116,4 @@ final class Admin
         return (int) Database::run('SELECT COUNT(*) FROM admins WHERE actif = 1')->fetchColumn();
     }
 
-    
-    /** Accorde ou retire le droit « gérer les classes » (sprint 3.2.1). */
-    public static function setCanManageClasses(int $id, bool $value): void
-    {
-        Database::run('UPDATE admins SET peut_gerer_classes = ? WHERE id = ?', [(int) $value, $id]);
-    }
 }

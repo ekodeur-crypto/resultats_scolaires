@@ -9,3 +9,10 @@ public/uploads/*
 !public/uploads/.gitkeep
 .idea/
 .vscode/
+
+# Dépendances installées par Composer (composer install).
+# Seuls vendor/.htaccess et la copie de PHPMailer (déjà versionnés) restent dans Git :
+# l'application fonctionne ainsi sous XAMPP sans Composer.
+/vendor/*
+!/vendor/.htaccess
+.phpunit.cache/
